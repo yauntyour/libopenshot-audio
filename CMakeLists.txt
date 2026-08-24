@@ -210,6 +210,9 @@ target_compile_definitions(openshot-audio INTERFACE HAVE_ISFINITE=1)
 # For EXPORTED config
 set(NEED_ASIO FALSE)
 if(WIN32)
+  # AiCut build note: MSYS2 has no Steinberg ASIO SDK; force JUCE's ASIO
+  # backend off (AppConfig.h defaults it to 1 on Windows).
+  target_compile_definitions(openshot-audio PRIVATE JUCE_ASIO=0)
   # Try to load ASIO SDK
   find_package(ASIO)
   if(TARGET ASIO::SDK)
